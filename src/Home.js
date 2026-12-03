@@ -29,7 +29,7 @@ export default function Myport(props) {
           <div className="info">
             <p className='name'>Hello, I’m {props.name}</p>
             <h1>{props.role}</h1>
-            <p className='intro'>I’m a Computer Engineering student with strong foundations in web development, programming, and database management. Skilled in HTML, CSS, JavaScript, React, Python, SQL, PHP, and Kotlin, I enjoy building responsive and user-friendly applications. I have developed projects such as an Online Banking System and a full-stack e-commerce platform with local shop integration. Passionate about software development, problem-solving, and continuous learning, I aim to create scalable solutions that deliver real-world value.</p>
+            <p className='intro'>Computer Engineering student who builds full-stack web applications and Python automation tools. I work with React, JavaScript, PHP, MySQL, and Python, and I built production-style Python tooling during my internship at Halliburton. Looking for Software Engineer roles.</p>
             <a href={resume} className='resume-btn' target="_blank" rel="noopener noreferrer">Download Resume</a>
           </div>
         </div>

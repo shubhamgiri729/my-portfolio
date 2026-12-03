@@ -188,7 +188,7 @@ h1 {
     Arial,
     sans-serif;
 
-  font-size: 7vh;
+  font-size: 3vh;
 
   margin-bottom: 2vh;
 
@@ -221,27 +221,27 @@ h1 {
   }
 }
 
-.resume-btn{
+.resume-btn {
   display: inline-block;
   margin-top: 4vh;
   margin-left: 12vh;
   padding: 14px 28px;
-  background: linear-gradient(135deg,#38bdf8,#0ea5e9);
+  background: linear-gradient(135deg, #38bdf8, #0ea5e9);
   color: white;
   text-decoration: none;
   font-size: 2.2vh;
   font-weight: bold;
   border-radius: 40px;
   transition: all 0.35s ease;
-  box-shadow: 0 0 20px rgba(56,189,248,0.4);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
 }
 
-.resume-btn:hover{
+.resume-btn:hover {
   transform: translateY(-5px) scale(1.05);
 
-  box-shadow: 0 0 35px rgba(56,189,248,0.8);
+  box-shadow: 0 0 35px rgba(56, 189, 248, 0.8);
 
-  background: linear-gradient(135deg,#0ea5e9,#0284c7);
+  background: linear-gradient(135deg, #0ea5e9, #0284c7);
 }
 
 .social {
@@ -346,11 +346,11 @@ h1 {
     justify-content: center;
     align-items: center;
     gap: 5vh;
-    width: 80vh;
+    width: 100%;
     padding: 14vh 5vw 5vh;
     min-height: auto;
     overflow: hidden;
-    margin-left: 2vh;
+    margin-left: 0;
     margin-top: 12vh;
   }
 
@@ -376,7 +376,8 @@ h1 {
   }
 
   .info {
-    width: 80vh;
+    width: 100%;
+    max-width: 520px;
     margin-left: 0;
     padding: 0;
     text-align: center;
@@ -388,16 +389,16 @@ h1 {
   }
 
   h1 {
-    font-size: 5vh;
+    font-size: 3vh;
     line-height: 1.2;
   }
 
   .intro {
-    font-size: 3vh;
+    font-size: 1rem;
     line-height: 1.8;
     text-align: center;
-    width: 70vh;
-    margin-left: 5vh;
+    width: 100%;
+    margin-left: 0;
   }
 
   .resume-btn {
@@ -411,7 +412,6 @@ h1 {
     width: 100%;
     margin-left: 0;
     margin-top: 4vh;
-    margin-left: 15vh;
     padding-bottom: 6vh;
     justify-content: center;
     flex-wrap: wrap;
