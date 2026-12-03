@@ -19,7 +19,7 @@ function App() {
         </video>
         <Nav />
         <section id="home">
-          <Home name="Shubham Giri" role="Software Engineer" />
+          <Home name="Shubham Giri" role="Computer Engineering Student · Python &amp; Full-Stack Developer" />
         </section>
 
         <section id="about">
