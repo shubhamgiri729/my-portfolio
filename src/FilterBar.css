@@ -1,0 +1,48 @@
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 0 5%;
+}
+.filter-chip {
+    padding: 8px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: .92rem;
+    font-weight: 600;
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: background .25s, color .25s, border-color .25s, transform .2s;
+}
+.filter-chip:hover { background: rgba(56, 189, 248, 0.15); color: #fff; }
+.filter-chip:active { transform: scale(.96); }
+.filter-chip.active {
+    color: #04121f;
+    border-color: transparent;
+    background: linear-gradient(90deg, #38bdf8, #22c55e);
+}
+.filter-chip:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
+.is-hidden { display: none !important; }
+
+@media (max-width: 768px) {
+    #Project .filter-bar,
+    #certificate-container .filter-bar,
+    #skills .filter-bar {
+        flex-wrap: wrap;
+        overflow: visible;
+        justify-content: center;
+        gap: 8px;
+        padding: 0;
+        margin-bottom: 6px;
+    }
+    #Project .filter-chip,
+    #certificate-container .filter-chip,
+    #skills .filter-chip {
+        flex: 0 0 auto;
+        padding: 7px 14px;
+        font-size: .85rem;
+    }
+}
