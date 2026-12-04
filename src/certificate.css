@@ -1,382 +1,208 @@
-* {
-    padding: 0;
-    margin: 0;
-    box-sizing: border-box;
-}
-
+* { padding: 0; margin: 0; box-sizing: border-box; }
 
 #certificate-container {
-
+    --accent: #38bdf8;
+    --accent-2: #22c55e;
     min-height: 100vh;
-
     width: 100%;
-
-    padding: 120px 8%;
-
-    color: white;
+    padding: 120px 8% 90px;
+    color: #fff;
 }
 
+/* ---------- Heading ---------- */
 #certificate-container h1 {
-
     text-align: center;
-
-    font-size: 4rem;
-
-    margin-bottom: 70px;
-
-    animation: fadeDown 1s ease;
+    font-size: clamp(2.2rem, 5vw, 3.6rem);
+    margin-bottom: 40px;
+    background: linear-gradient(90deg, #fff, var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+#certificate-container h1::after {
+    content: "";
+    display: block;
+    width: 80px; height: 4px;
+    margin: 18px auto 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
 }
 
-#sectionContainer {
-
-    display: grid;
-
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-
-    gap: 35px;
+/* ---------- Horizontal scroller ---------- */
+#certificate-container #sectionContainer {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 28px;
+    padding: 24px 40px 36px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 40px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent) rgba(255, 255, 255, 0.06);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 40px, #000 calc(100% - 40px), transparent 100%);
 }
+#certificate-container #sectionContainer::-webkit-scrollbar { height: 8px; }
+#certificate-container #sectionContainer::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 999px; }
+#certificate-container #sectionContainer::-webkit-scrollbar-thumb { background: linear-gradient(90deg, var(--accent), #0ea5e9); border-radius: 999px; }
 
-.certificate-section {
-
-    background: rgba(255,255,255,0.05);
-
-    backdrop-filter: blur(10px);
-
-    border: 1px solid rgba(255,255,255,0.15);
-
-    border-radius: 25px;
-
+/* ---------- Cards ---------- */
+#certificate-container .certificate-section {
+    position: relative;
+    overflow: hidden;
+    flex: 0 0 340px;
+    width: 340px;
+    min-height: 290px;
     padding: 30px;
-
-    min-height: 280px;
-
     display: flex;
-
     flex-direction: column;
-
     justify-content: space-between;
-
-    transition: 0.4s ease;
-
-    opacity: 0;
-
-    transform: translateY(100px);
-
-    animation: cardEntry 0.8s ease forwards;
+    gap: 14px;
+    border-radius: 24px;
+    scroll-snap-align: start;
+    background: linear-gradient(160deg, rgba(255,255,255,0.09), rgba(255,255,255,0.03));
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: transform .35s ease, box-shadow .35s ease, border-color .35s ease;
 }
-
-.certificate-section:nth-child(1) {
-    animation-delay: 0.1s;
+#certificate-container .certificate-section::after {     /* accent bar */
+    content: "";
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    opacity: .55;
+    transition: opacity .35s ease;
 }
-
-.certificate-section:nth-child(2) {
-    animation-delay: 0.2s;
+#certificate-container .certificate-section::before {    /* light sweep */
+    content: "";
+    position: absolute; top: 0; left: -80%;
+    width: 50%; height: 100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,0.12), transparent);
+    transform: skewX(-20deg);
+    pointer-events: none;
 }
-
-.certificate-section:nth-child(3) {
-    animation-delay: 0.3s;
-}
-
-.certificate-section:nth-child(4) {
-    animation-delay: 0.4s;
-}
-
-.certificate-section:nth-child(5) {
-    animation-delay: 0.5s;
-}
-
-.certificate-section:nth-child(6) {
-    animation-delay: 0.6s;
-}
-
-.certificate-section:nth-child(7) {
-    animation-delay: 0.7s;
-}
-
-.certificate-section:nth-child(8) {
-    animation-delay: 0.8s;
-}
-
-.certificate-section:nth-child(9) {
-    animation-delay: 0.9s;
-}
-
-.certificate-section:nth-child(10) {
-    animation-delay: 1s;
-}
-
-.certificate-section:nth-child(11) {
-    animation-delay: 1.1s;
-}
-
-.certificate-section:nth-child(12) {
-    animation-delay: 1.2s;
-}
-
-.certificate-section:nth-child(13) {
-    animation-delay: 1.3s;
-}
-
-
-.certificate-section:hover {
-
-    transform: translateY(-15px);
-
-    box-shadow: 0 0 25px #00bfff;
-
-    border-color: #00bfff;
-}
-
-.certificate-section h2 {
-
-    font-size: 1.4rem;
-
-    line-height: 1.5;
-
-    margin-bottom: 20px;
-
-    color: #00bfff;
-}
-
-.organization {
-
-    font-size: 1rem;
-
-    opacity: 0.8;
-
-    margin-bottom: 25px;
-}
-
-.sub-section {
-
-    display: flex;
-
-    justify-content: space-between;
-
-    align-items: center;
-
-    margin-bottom: 25px;
-
-    gap: 20px;
-}
-
-.type {
-
-    border: 1px solid rgba(255,255,255,0.3);
-
-    padding: 8px 14px;
-
-    border-radius: 50px;
-
-    font-size: 0.9rem;
-
-    background: rgba(255,255,255,0.08);
-}
-
-.time {
-
-    font-size: 0.95rem;
-
-    opacity: 0.8;
-}
-
-button {
-
-    height: 50px;
-
-    width: 100%;
-
-    border: none;
-
-    border-radius: 14px;
-
-    font-size: 1rem;
-
-    font-weight: bold;
-
-    cursor: pointer;
-
-    background: white;
-
-    transition: 0.3s ease;
-}
-
-button:hover {
-
-    background: #00bfff;
-
-    color: white;
-
-    transform: scale(1.03);
-}
-
-@keyframes cardEntry {
-
-    0% {
-        opacity: 0;
-        transform: translateY(100px) scale(0.9);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0px) scale(1);
-    }
-}
-
-@keyframes fadeDown {
-
-    0% {
-        opacity: 0;
-        transform: translateY(-40px);
-    }
-
-    100% {
-        opacity: 1;
-        transform: translateY(0px);
-    }
-}
-@media screen and (max-width: 768px) {
-
-    #certificate-container {
-
-        width: 90vh;
-
-        padding: 90px 5%;
-
-        overflow-x: hidden;
-    }
-
-    #certificate-container h1 {
-
-        font-size: 2.5rem;
-
-        text-align: center;
-
-        margin-bottom: 45px;
-
-        letter-spacing: 1px;
-    }
-
-    #sectionContainer {
-
-        display: flex;
-
-        flex-direction: column;
-
-        align-items: center;
-
-        gap: 28px;
-    }
-
-    .certificate-section {
-
-        width: 100%;
-
-        max-width: 360px;
-
-        min-height: 250px;
-
-        padding: 24px;
-
-        border-radius: 22px;
-
-        background: rgba(255,255,255,0.06);
-
-        backdrop-filter: blur(10px);
-
-        border: 1px solid rgba(255,255,255,0.12);
-
-        box-shadow: 0 0 18px rgba(255,255,255,0.08);
-
-        transition:
-            transform 0.35s ease,
-            box-shadow 0.35s ease,
-            border 0.35s ease;
-    }
-
-    .certificate-section:hover {
-
+@media (hover: hover) {
+    #certificate-container .certificate-section:hover {
         transform: translateY(-8px);
-
-        border: 1px solid #38bdf8;
-
-        box-shadow: 0 0 20px rgba(56,189,248,0.5);
+        border-color: rgba(56, 189, 248, 0.6);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4), 0 0 24px rgba(56, 189, 248, 0.25);
     }
+    #certificate-container .certificate-section:hover::after { opacity: 1; }
+    #certificate-container .certificate-section:hover::before { animation: certSweep .9s ease; }
+}
 
-    .certificate-section h2 {
+#certificate-container .certificate-section h2 {
+    font-size: 1.3rem;
+    line-height: 1.45;
+    margin-bottom: 10px;
+    color: #fff;
+}
+#certificate-container .organization {
+    font-size: .95rem;
+    color: var(--accent);
+}
+#certificate-container .sub-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+}
+#certificate-container .type {
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: .85rem;
+    color: #86efac;
+    background: rgba(34, 197, 94, 0.12);
+    border: 1px solid rgba(34, 197, 94, 0.35);
+}
+#certificate-container .time {
+    font-size: .9rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+#certificate-container .time::before { content: "🗓 "; }
 
-        font-size: 1.18rem;
+/* ---------- Button ---------- */
+#certificate-container .certificate-section button {
+    height: 48px;
+    width: 100%;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    color: #fff;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    transition: background .3s ease, border-color .3s ease, color .3s ease, transform .2s ease;
+}
+#certificate-container .certificate-section button:hover {
+    background: linear-gradient(90deg, var(--accent), #0ea5e9);
+    border-color: transparent;
+    color: #04121f;
+}
+#certificate-container .certificate-section button:active { transform: scale(.97); }
+#certificate-container .certificate-section button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 
-        line-height: 1.5;
+/* ---------- Entrance: heading and row rise into view ---------- */
+@keyframes certRise {
+    from { opacity: 0; transform: translateY(50px); }
+    to   { opacity: 1; transform: none; }
+}
+@keyframes certSweep { to { left: 140%; } }
 
-        text-align: center;
+#certificate-container h1,
+#certificate-container #sectionContainer { animation: certRise .9s ease both; }
 
-        margin-bottom: 12px;
+@supports (animation-timeline: view()) {
+    #certificate-container h1,
+    #certificate-container #sectionContainer {
+        animation: certRise linear both;
+        animation-timeline: view();
+        animation-range: entry 5% entry 55%;
     }
+}
 
-    .organization {
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+    #certificate-container { padding: 90px 5vw 50px; }
+    #certificate-container h1 { margin-bottom: 26px; }
 
-        text-align: center;
-
-        font-size: 0.95rem;
-
-        opacity: 0.85;
-
-        margin-bottom: 18px;
+    /* full-width scroller, cards line up with the page margin */
+    #certificate-container #sectionContainer {
+        width: calc(100% + 10vw);
+        margin-inline: -5vw;
+        padding: 16px 5vw 24px;
+        scroll-padding-inline: 5vw;
+        gap: 16px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: none;
+        -webkit-mask-image: none;
+                mask-image: none;
     }
+    #certificate-container #sectionContainer::-webkit-scrollbar { display: none; }
 
-    .sub-section {
-
-        display: flex;
-
-        flex-direction: column;
-
-        justify-content: center;
-
-        align-items: center;
-
-        gap: 12px;
-
-        margin-bottom: 20px;
-    }
-
-    .type,
-    .time {
-
-        padding: 6px 14px;
-
+    #certificate-container .certificate-section {
+        flex: 0 0 82%;
+        width: 82%;
+        max-width: 310px;
+        min-height: 0;
+        padding: 22px 20px;
+        gap: 16px;
         border-radius: 20px;
-
-        font-size: 0.9rem;
-
-        text-align: center;
+        -webkit-backdrop-filter: none;
+                backdrop-filter: none;
+        background: rgba(15, 23, 42, 0.72);
     }
-
-    .certificate-section button {
-
-        width: 100%;
-
-        height: 48px;
-
-        border-radius: 14px;
-
-        font-size: 1rem;
-
-        font-weight: 600;
-
-        border: none;
-
-        cursor: pointer;
-
-        transition:
-            transform 0.3s ease,
-            box-shadow 0.3s ease;
+    #certificate-container .certificate-section h2 {
+        font-size: 1.12rem; margin-bottom: 6px; text-align: center;
     }
-
-    .certificate-section button:hover {
-
-        transform: scale(1.03);
-
-        box-shadow: 0 0 18px rgba(255,255,255,0.35);
+    #certificate-container .organization { font-size: .9rem; text-align: center; }
+    #certificate-container .sub-section {
+        flex-direction: column; align-items: center; gap: 8px;
     }
+    #certificate-container .type { font-size: .8rem; padding: 5px 12px; }
+    #certificate-container .time { font-size: .85rem; }
+    #certificate-container .certificate-section button { height: 44px; font-size: .95rem; }
 }
