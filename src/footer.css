@@ -74,7 +74,7 @@
 @media screen and (max-width: 768px){
 
     #footer{
-        width: 90vh;
+        width: 100%;
         flex-direction: column;
         gap: 2vh;
         height: auto;
